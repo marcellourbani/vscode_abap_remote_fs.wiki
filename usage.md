@@ -19,3 +19,8 @@ This extension treats your ABAP codebase as a filesystem, which it isn't, so som
   - enhanced code can't be edited
 - the integrated search doesn't work. Instead you can use the **Search for ABAP object** command, also available in the context menu of the file explorer
 - you can save any object/folder as a favourite, again using the context menu of the file explorer
+
+## Language support
+- Syntax highlighting is provided by the [ABAP extension](https://marketplace.visualstudio.com/items?itemName=larshp.vscode-abap)
+- Syntax check, references, go to definition, completion all follow the vscode conventions and configuration
+- Other features like pretty print, outline, refactoring, fix errors are not implemented yet
