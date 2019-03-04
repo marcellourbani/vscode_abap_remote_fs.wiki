@@ -1,13 +1,15 @@
 # Usage
 
 ## Connect to a SAP server
-* press Ctrl+Shift+P to enter the command palette
-* run command "Connect to an ABAP system"
-* select one of the configurations
-![anim](https://user-images.githubusercontent.com/2453277/47482169-ae0cc300-d82d-11e8-8d19-f55dd877c166.gif)
-Connecting will take a few seconds, after which you will be able to edit your ABAP code like it was on your hard drive
+
+- press Ctrl+Shift+P to enter the command palette
+- run command "Connect to an ABAP system"
+- select one of the configurations
+  ![anim](https://user-images.githubusercontent.com/2453277/47482169-ae0cc300-d82d-11e8-8d19-f55dd877c166.gif)
+  Connecting will take a few seconds, after which you will be able to edit your ABAP code like it was on your hard drive
 
 ## Non standard operations
+
 This extension treats your ABAP codebase as a filesystem, which it isn't, so some things work differently from regular vs code operations. Some of these will sound familiar if you used Eclipse
 
 - You can't create files or directories. You can instead create abap objects with command **Create ABAP Object**, also available in the explorer context menu
@@ -21,6 +23,7 @@ This extension treats your ABAP codebase as a filesystem, which it isn't, so som
 - you can save any object/folder as a favourite, again using the context menu of the file explorer
 
 ## Language support
+
 - Syntax highlighting is provided by the [ABAP extension](https://marketplace.visualstudio.com/items?itemName=larshp.vscode-abap)
 - Syntax check, references, go to definition, completion all follow the vscode conventions and configuration
 - Other features like pretty print, outline, refactoring, fix errors are not implemented yet

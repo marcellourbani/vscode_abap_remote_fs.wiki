@@ -1,19 +1,21 @@
 # Installation instructions
 
 ## server side
-* in transaction SICF activate service /bti/bc/adt ![image](https://user-images.githubusercontent.com/2453277/53702129-8214d600-3dfb-11e9-9475-d721e38ca784.png)
-* if your system is 7.50 or earlier, and CL_ADT_WB_RES_APP doesn't have a method CONFIGURE_SESSION_STATE, install [this plugin](https://github.com/marcellourbani/abapfs_extensions) with [AbapGit](https://github.com/larshp/abapGit)
+
+- in transaction SICF activate service /bti/bc/adt ![image](https://user-images.githubusercontent.com/2453277/53702129-8214d600-3dfb-11e9-9475-d721e38ca784.png)
+- if your system is 7.50 or earlier, and CL_ADT_WB_RES_APP doesn't have a method CONFIGURE_SESSION_STATE, install [this plugin](https://github.com/marcellourbani/abapfs_extensions) with [AbapGit](https://github.com/larshp/abapGit)
 
 ## Client side
 
 in your visual studio code add settings for this extension, which is a list of server names with its connection details
 
 ### settings list (optional unless stated otherwise)
-- **url**      :  Server URL, (mandatory)
+
+- **url** : Server URL, (mandatory)
 - **username** : Logon user, (mandatory)
 - **password** : Password, (mandatory)
-- **language** : Logon language 
-- **client**   : Client,  required for SAPGUI integration
+- **language** : Logon language
+- **client** : Client, required for SAPGUI integration
 - **customCA** : custom root certificate authority , required for self-signed certificates
 - **allowSelfSigned**: Disable SSL validations WARNING: this lowers your connections privacy
 - **sapGui** : Additional settings for SAPGUI integration, mimics what you enter in SAPGUI connections. Most common configurations work without it
@@ -24,9 +26,9 @@ in your visual studio code add settings for this extension, which is a list of s
   - **messageServer**: the message server for load balancing configurations
   - **messageServerPort**: the message server port for load balancing configurations. Defaults to 3600
 
-
 ### examples
-```
+
+```json
 {
   "abapfs.remote": {
     "minimal_nosapgui": {
@@ -67,9 +69,11 @@ in your visual studio code add settings for this extension, which is a list of s
   }
 }
 ```
+
 ## notes
 
 ### secure connection
+
 - use an https uri to encrypt the communication with your server. http is not encrypted
 - https uses a server certificate
   - if the certificate is signed by a company specific CA you will need to provide the certificate with option **customCA**
@@ -78,11 +82,12 @@ in your visual studio code add settings for this extension, which is a list of s
   - **allowSelfSigned** greatly reduces the connection security, please only use as a last resort
 
 ### SapGui integraton
+
 - activated by pressing F5 while editing an abap object
 - every time will open a new session (uses a .sap file with a login ticket)
 - requires a little extra configuration:
   - if the host in the URL is a valid application server and the port number matches the system number, and you don't use a saprouter, specifying the client is enough
-  - i.e. with **uri** https://myserver.com:8011 we will assume:
+  - i.e. with **uri** <https://myserver.com:8011> we will assume:
     - **sapGui.server** = myserver.com
     - **sapGui.systemNumber** = 11
   - if it doesn't, the **sapGui** section needs to be filled. Can be done 2 ways, based on the details in your saplogon:
