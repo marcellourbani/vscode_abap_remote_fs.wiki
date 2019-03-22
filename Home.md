@@ -4,6 +4,7 @@ This extension allows editing and activation of ABAP code on your server directl
 
 ## Links
 
+- [getting-started](getting-started)
 - [installation instructions](installation)
 - [usage](usage)
 - [Other ABAP extensions](Other-ABAP-extensions-for-code)
