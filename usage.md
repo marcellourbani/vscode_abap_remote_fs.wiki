@@ -25,5 +25,6 @@ This extension treats your ABAP codebase as a filesystem, which it isn't, so som
 ## Language support
 
 - Syntax highlighting is provided by the [ABAP extension](https://marketplace.visualstudio.com/items?itemName=larshp.vscode-abap)
-- Syntax check, references, go to definition, completion all follow the vscode conventions and configuration
-- Other features like pretty print, outline, refactoring, fix errors are not implemented yet
+- Syntax check, references, go to definition, go to implementation, pretty print, completion all follow the vscode conventions and configuration
+- Outline only works for classes
+- Other features like outline, refactoring, fix errors are not implemented yet
