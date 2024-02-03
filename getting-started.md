@@ -1,50 +1,27 @@
-# Basic setup
-See [installation](installation) for detailed configuration information
+# Getting started
 
-1.  find your server's base URL.\
-An easy way to do it is starting any UI5/BSP/webdynpro application. I will use **SOAMANAGER**![image](https://user-images.githubusercontent.com/2453277/54811125-c0294b00-4c7f-11e9-9d06-59bf79606ba2.png)
-In my case the URL is https://vhcalnplci:44300/sap/bc/webdynpro/sap/appl_soap_management, and the bit required for the configuration is **https://vhcalnplci:44300** . Note that chrome marked the URL as not secure, so I will need to set option **"allowSelfSigned": true**
-2. in transaction **SICF**, make sure that node **/default_host/sap/bc/adt** is active
-3. Go to in your visual studio code settings, select abap-fs configuration and press **Edit in settings.json**![image](https://user-images.githubusercontent.com/2453277/54811640-1480fa80-4c81-11e9-9c3c-f42ac9a34404.png)
-You will end up in an editor showing settings.json, and will need at least one entry for **abapfs.remote**\
-A basic configuration will look like this: \
-```
-{
-  "abapfs.remote":{
-    "NPL": {
-      "url": "http://vhcalnplci.bti.local:8000",
-      "username": "developer",
-      "password": "whatever"
-    }
-  }
-}
-```
-In my case will have to add **"allowSelfSigned": true** because I'm using a self signed certificate
+You can run vscode commands by entering the **Command palette** (Ctrl+shift+p) and typing/selecting them You can bind often used commands to key combinations. the extension does this sparingly because of likely conflicts with os and other extensions
 
-4. connect to your ABAP server
-   1. start the command palette by pressing **Ctrl+Shift+P**
-   2. run command ![image](https://user-images.githubusercontent.com/2453277/54812474-18158100-4c83-11e9-87f1-9c3f3401b565.png)
-   3. select your connection ![image](https://user-images.githubusercontent.com/2453277/54812588-56ab3b80-4c83-11e9-87fb-6da94eae606e.png) Ignore the hotkey, it's my personal setting
-   4. after a few seconds you should get an error or success message, and you will see your ABAP system in the explorer pane, which you'll navigate as if it was a folder on your hard drive: ![image](https://user-images.githubusercontent.com/2453277/54812816-f49f0600-4c83-11e9-85f1-70fe800d8804.png)
-
-# SAPGUI integration
-To connect with a SAPGUI the configuration above would need to be extended.
-If this is my configuration entry in SAPLOGON: ![image](https://user-images.githubusercontent.com/2453277/54813070-9888b180-4c84-11e9-8a02-d1deb05b8fd2.png) 
-```
-{
-  "abapfs.remote":{
-    "NPL": {
-      "url": "http://vhcalnplci.bti.local:8000",
-      "username": "developer",
-      "password": "whatever",
-      "client": "001",
-      "sapGui": {
-        "server": "172.18.0.3",
-        "systemNumber": "00"
-      }
-    }
-  }
-}
-```
-Note that if vhcalnplci.bti.local maps to 172.18.0.3 adding the client would be enough\
-Also note you might need different settings for load balancing configurations
+1. install the extension in visual studio code
+2. Enable sicf node **/bti/bc/adt**
+3. Create a configuration running command **AbapFs Create connection** (See [setup](./setup) [installation](./installation) in case of issues)
+4. Connect to your system using command **AbapFs Connect to an ABAP system**
+5. optional: save a workspace. This will remember your connection and what files you had open last time you used it
+6. look for some abap code to work on by either:
+   1. search for it with command **AbapFs Search for object**
+   2. navigate your packages using the file explorer on the left
+   3. create a new object with command **AbapFs Create object**
+7. edit your code
+   1. Autocompletion should be automatic, but you can start/refresh it with **Ctrl+Space**. You can use wildcards in the search string
+   2. code fixes (i.e. declare missing variables/methods) are activated by pressing **Ctrl+.** with the cursor on the squiggly line
+   3. renaming variables/classes/... is activated with **F2**
+   4. save it with **Ctrl+s**. You might get prompted for a transport selection/creation
+   5. activate it with the activate icon in the top right, only visible while working on an inactive include
+8. unit tests can be run with command **AbapFs run unit tests** **Ctrl+Shift+F11** - results will be shown in the test pane on the left
+9. data can be read with command **AbapFs Select Query**. Can also be accessed by clicking a button while a table is open ![Table editor](media/linktoquery.png)
+10. debugging
+    1. supported for unit tests, RFC and HTTP API calls but **not for GUI application**
+    2. start the debugger with **F5**
+    3. set breakpoints with **F9**
+    4. from here works more or less like any other vscode debugger
+    5. still quite buggy as of Feb 24 - sorry
