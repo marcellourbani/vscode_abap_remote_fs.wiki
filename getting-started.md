@@ -25,3 +25,14 @@ You can run vscode commands by entering the **Command palette** (Ctrl+shift+p) a
     3. set breakpoints with **F9**
     4. from here works more or less like any other vscode debugger
     5. still quite buggy as of Feb 24 - sorry
+11. Abap Test Cockpit
+    1. you can run it with command "Run ABAP Test cockpit" or pressing **Ctrl+Shift+F2**
+    2. results are displayed on the sidebar where
+       1. you can check the documentation for each message
+       2. you can ask exemptions, if configuration parameter atcapprover is not set you'll be asked to enter the approver user ID
+       3. you can generate ignore pragmas/pseudocomments ![generate ignore code](media/ignore.png)
+12. AbapGit integration (**WARNING: depends on deprecated library**) - use at your own risk
+    1. this only works if you install the [deprecated ADT backend](https://github.com/abapGit/ADT_Backend)
+    2. before you use a repository you need to register it using the abapfs activity bar
+    3. registered repos are available in the revision control view. All look empty until you refresh them
+    4. refresh is a slow operation, so always need to be requested explicitly before pushing
