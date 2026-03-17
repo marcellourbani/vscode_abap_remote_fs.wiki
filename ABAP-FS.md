@@ -1,5 +1,3 @@
-# ABAP FS 🚀
-
 - [ABAP FS 🚀](#abap-fs-)
   - [AI-Powered ABAP Development in VS Code](#ai-powered-abap-development-in-vs-code)
   - [🎯 What Makes This Different?](#-what-makes-this-different)
